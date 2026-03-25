@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌌 ULTRA COSMIC QUIZ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* COSMIC BACKGROUND WITH YOUR IMAGE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        url("Screenshot-2026-03-25-012549.jpg") center/cover no-repeat,
+        radial-gradient(circle at 20% 30%, #ff00ff33 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, #00ffff44 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, #ffff0044 0%, transparent 50%);
+      filter: brightness(0.9) contrast(1.1) saturate(1.3);
+      z-index: 0;
+      animation: cosmicPulse 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes cosmicPulse {
+      0% { filter: brightness(0.85) contrast(1.05) saturate(1.2); }
+      100% { filter: brightness(1.05) contrast(1.2) saturate(1.4); }
+    }
+
+    /* FLOATING PARTICLES */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 10vw 20vh, #fff6 0%, transparent 50%),
+        radial-gradient(2px 2px at 90vw 80vh, #fffd 0%, transparent 50%),
+        radial-gradient(1px 1px at 13vw 12vh, #fffd 0%, transparent 50%),
+        radial-gradient(1px 1px at 87vw 32vh, #fffd 0%, transparent 50%),
+        radial-gradient(1px 1px at 43vw 87vh, #fffd 0%, transparent 50%),
+        radial-gradient(1px 1px at 67vw 55vh, #fffd 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatStars 25s linear infinite;
+    }
+
+    @keyframes floatStars {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    .ultra-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .screen { display: none; width: 100%; }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+    /* START SCREEN */
+    .start-hero {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(30,41,59,0.98));
+      backdrop-filter: blur(40px);
+      border-radius: 48px;
+      padding: 80px 60px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 48px 120px rgba(0,0,0,0.9),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 0 80px rgba(236,72,153,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .start-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,0,255,0.15) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(0,255,255,0.15) 0%, transparent 55%);
+      animation: innerGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes innerGlow {
+      0% { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .start-hero > * { position: relative; z-index: 1; }
+
+    .rocket-launch {
+      font-size: 140px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 40px #e879f9);
+      animation: rocketLaunch 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes rocketLaunch {
+      0% { transform: translateY(0) rotate(-2deg); }
+      100% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    .ultra-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff00ff, #e879f9, #00ffff, #ffff00, #ff00ff);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      animation: gradientShift 4s ease infinite;
+      text-shadow: 0 0 60px rgba(255,0,255,0.8);
+    }
+
+    @keyframes gradientShift {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: #e0e7ff;
+      margin-bottom: 48px;
+      font-weight: 400;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .btn-mega {
+      background: linear-gradient(145deg, #e879f9, #6366f1, #06b6d4);
+      background-size: 300% 300%;
+      color: #020617;
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 900;
+      border: none;
+      border-radius: 999px;
+      padding: 24px 64px;
+      cursor: pointer;
+      box-shadow:
+        0 32px 80px rgba(129,140,248,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: megaPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes megaPulse {
+      0% { box-shadow: 0 32px 80px rgba(129,140,248,0.7); }
+      100% { box-shadow: 0 48px 120px rgba(129,140,248,1); }
+    }
+
+    .btn-mega:hover {
+      transform: translateY(-8px) scale(1.05);
+      animation-play-state: paused;
+    }
+
+    .btn-mega:active { transform: translateY(-4px) scale(1.02); }
+
+    /* QUIZ SCREEN */
+    .quiz-arena {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.97), rgba(30,41,59,0.97));
+      backdrop-filter: blur(50px);
+      border-radius: 40px;
+      padding: 60px;
+      border: 2px solid transparent;
+      box-shadow:
+        0 64px 160px rgba(0,0,0,0.95),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-arena::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,0,255,0.18) 0%, transparent 55%),
+        radial-gradient(circle at 90% 90%, rgba(0,255,255,0.18) 0%, transparent 55%);
+      z-index: 0;
+    }
+
+    .quiz-arena > * { position: relative; z-index: 1; }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+    }
+
+    .question-counter {
+      font-size: 1rem;
+      background: linear-gradient(135deg, #e879f9, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .score-mega {
+      background: linear-gradient(145deg, rgba(236,72,153,0.25), rgba(99,102,241,0.25));
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid rgba(236,72,153,0.6);
+      box-shadow: 0 0 32px rgba(236,72,153,0.7);
+    }
+
+    .progress-mega {
+      margin-bottom: 48px;
+      height: 12px;
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e879f9, #6366f1, #06b6d4, #10b981);
+      background-size: 300% 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: progressShine 2s linear infinite;
+      box-shadow: 0 0 24px rgba(232,121,249,0.9);
+    }
+
+    @keyframes progressShine {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 300% 0%; }
+    }
+
+    .question-mega {
+      background: rgba(15,23,42,0.97);
+      backdrop-filter: blur(30px);
+      border-radius: 32px;
+      padding: 48px;
+      margin-bottom: 48px;
+      border: 2px solid rgba(148,163,184,0.4);
+      box-shadow:
+        0 32px 80px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-mega::before {
+      content: '❓';
+      position: absolute;
+      font-size: 200px;
+      top: -40px;
+      right: -40px;
+      opacity: 0.05;
+      font-weight: 100;
+      z-index: 0;
+    }
+
+    .question-text {
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 48px;
+      color: #f9fafb;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 1;
+    }
+
+    .options-mega {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .option-mega {
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(30,41,59,0.96));
+      backdrop-filter: blur(25px);
+      border: 2px solid rgba(148,163,184,0.5);
+      border-radius: 24px;
+      padding: 24px 28px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    .option-mega::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      transition: transform 0.6s;
+    }
+
+    .option-mega:hover::before {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+
+    .option-mega:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      border-color: rgba(236,72,153,0.9);
+      box-shadow:
+        0 32px 80px rgba(236,72,153,0.6),
+        0 0 40px rgba(236,72,153,0.9);
+      background: linear-gradient(145deg, rgba(30,41,59,0.98), rgba(51,65,85,0.98));
+    }
+
+    .option-letter {
+      display: inline-block;
+      background: linear-gradient(135deg, #e879f9, #6366f1);
+      color: #020617;
+      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-right: 16px;
+      box-shadow: 0 8px 24px rgba(129,140,248,0.9);
+    }
+
+    .option-mega.correct {
+      background: linear-gradient(145deg, rgba(22,163,74,0.95), rgba(34,197,94,0.85));
+      border-color: #22c55e;
+      color: #020617;
+      transform: scale(1.05);
+      box-shadow: 0 0 60px rgba(34,197,94,0.9);
+      animation: correctBounce 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
+    }
+
+    @keyframes correctBounce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12) rotate(2deg); }
+      100% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    .option-mega.wrong {
+      background: linear-gradient(145deg, rgba(185,28,28,0.95), rgba(239,68,68,0.85));
+      border-color: #ef4444;
+      color: #020617;
+      transform: scale(0.98);
+      box-shadow: 0 0 40px rgba(239,68,68,0.8);
+    }
+
+    .feedback-mega {
+      margin-top: 32px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-height: 40px;
+      text-align: center;
+      padding: 18px 32px;
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+    }
+
+    .feedback-mega.correct {
+      background: linear-gradient(145deg, rgba(22,163,74,0.25), rgba(34,197,94,0.15));
+      color: #4ade80;
+      border: 2px solid rgba(34,197,94,0.6);
+      animation: feedbackSlide 0.5s ease-out;
+    }
+
+    .feedback-mega.wrong {
+      background: linear-gradient(145deg, rgba(185,28,28,0.25), rgba(239,68,68,0.15));
+      color: #fca5a5;
+      border: 2px solid rgba(239,68,68,0.6);
+      animation: feedbackSlide 0.5s ease-out;
+    }
+
+    @keyframes feedbackSlide {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .btn-next-mega {
+      display: block;
+      margin: 40px auto 0;
+      background: linear-gradient(145deg, #e879f9, #6366f1, #06b6d4);
+      background-size: 300% 300%;
+      color: #020617;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 999px;
+      padding: 18px 56px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: none;
+      box-shadow:
+        0 32px 80px rgba(129,140,248,0.9),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      animation: megaPulse 2s ease-in-out infinite alternate;
+    }
+
+    .btn-next-mega:hover {
+      transform: translateY(-8px) scale(1.05);
+    }
+
+    /* RESULT SCREEN */
+    .result-galaxy {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(30,41,59,0.98));
+      backdrop-filter: blur(60px);
+      border-radius: 64px;
+      padding: 100px 70px;
+      border: 3px solid transparent;
+      box-shadow:
+        0 80px 200px rgba(0,0,0,0.98),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      max-width: 800px;
+    }
+
+    .result-galaxy::before {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background:
+        conic-gradient(from 0deg, rgba(232,121,249,0.2), transparent, rgba(45,212,191,0.25), transparent, rgba(250,204,21,0.25), transparent, rgba(232,121,249,0.2));
+      opacity: 0.6;
+      animation: spinAura 14s linear infinite;
+    }
+
+    @keyframes spinAura {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .result-galaxy > * { position: relative; z-index: 1; }
+
+    .victory-particle {
+      font-size: 180px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 60px #e879f9);
+      animation: victoryFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes victoryFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.08); }
+    }
+
+    .result-title-mega {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff00ff, #e879f9, #00ffff, #ffff00, #10b981);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      animation: gradientVictory 4s ease infinite;
+      text-shadow: 0 0 80px rgba(255,0,255,0.9);
+    }
+
+    @keyframes gradientVictory {
+      0%,100% { background-position: 0% 50%; }
+      25% { background-position: 100% 50%; }
+      50% { background-position: 100% 0%; }
+      75% { background-position: 0% 100%; }
+    }
+
+    .final-score-mega {
+      font-size: clamp(4.5rem, 14vw, 7rem);
+      font-weight: 900;
+      margin: 18px 0 30px;
+      font-family: 'Orbitron', monospace;
+      text-shadow:
+        0 0 40px #e879f9,
+        0 4px 16px rgba(0,0,0,0.9);
+    }
+
+    .final-score-mega span {
+      background: linear-gradient(135deg, #e879f9, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-message {
+      font-size: clamp(1.1rem, 3.4vw, 1.5rem);
+      color: #e0e7ff;
+      margin-bottom: 52px;
+      font-weight: 400;
+      max-width: 700px;
+      line-height: 1.7;
+      padding: 0 24px;
+    }
+
+    .btn-victory {
+      background: linear-gradient(145deg, #e879f9, #6366f1, #06b6d4, #10b981, #f59e0b);
+      background-size: 400% 400%;
+      color: #020617;
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+      font-weight: 900;
+      border: none;
+      border-radius: 999px;
+      padding: 24px 72px;
+      cursor: pointer;
+      box-shadow:
+        0 48px 120px rgba(129,140,248,0.9),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: victoryRainbow 6s ease infinite;
+    }
+
+    @keyframes victoryRainbow {
+      0%,100% { background-position: 0% 50%; }
+      25% { background-position: 100% 0%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+    }
+
+    .btn-victory:hover {
+      transform: translateY(-14px) scale(1.07);
+      box-shadow: 0 64px 160px rgba(129,140,248,1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .quiz-arena { padding: 40px 26px; }
+      .question-mega { padding: 32px 24px; }
+      .result-galaxy { padding: 80px 40px; }
+    }
+
+    @media (max-width: 600px) {
+      .ultra-container { padding: 24px 14px; }
+      .start-hero { padding: 60px 28px; }
+      .rocket-launch { font-size: 110px; }
+      .quiz-arena { border-radius: 30px; }
+      .result-galaxy { border-radius: 40px; }
+      .options-mega { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ultra-container">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen active">
+      <div class="start-hero">
+        <div class="rocket-launch">🚀</div>
+        <h1 class="ultra-title">ULTRA COSMIC QUIZ</h1>
+        <p class="start-subtitle">
+          Потопи се в 20 въпроса за тайнствата на Вселената.<br>
+          <strong>Максимален дизайн. Максимален хаос. Максимални точки.</strong>
+        </p>
+        <button class="btn-mega" onclick="startQuiz()">✨ ИЗСТРЕЛЯЙ МИСИЯТА ✨</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-arena">
+        <div class="quiz-header">
+          <div class="question-counter" id="q-counter">Въпрос 1 / 20</div>
+          <div class="score-mega">⭐ <span id="score-display">0</span> / 20</div>
+        </div>
+
+        <div class="progress-mega">
+          <div class="progress-fill" id="progress-bar" style="width:5%"></div>
+        </div>
+
+        <div class="question-mega">
+          <div class="question-text" id="question-text"></div>
+          <div class="options-mega" id="options-grid"></div>
+          <div class="feedback-mega" id="feedback-msg"></div>
+          <button class="btn-next-mega" id="btn-next" onclick="nextQuestion()">🚀 СЛЕДВАЩ ВЪПРОС</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="screen">
+      <div class="result-galaxy">
+        <div class="victory-particle" id="result-emoji">🏆</div>
+        <h2 class="result-title-mega" id="result-title">КОСМИЧЕСКА ЛЕГЕНДА!</h2>
+        <div class="final-score-mega"><span id="final-score">0</span> / 20</div>
+        <p class="result-message" id="result-msg"></p>
+        <button class="btn-victory" onclick="restartQuiz()">🔥 ИГРАЙ ОТНОВО 🔥</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  { q: "Кое небесно тяло ни дава светлина и топлина през деня?", opts: ["Луната", "Юпитер", "Слънцето", "Полярната звезда"], ans: 2 },
+  { q: "Колко планети има в нашата Слънчева система?", opts: ["7", "8", "9", "10"], ans: 1 },
+  { q: "На коя планета живеем?", opts: ["Марс", "Венера", "Земя", "Сатурн"], ans: 2 },
+  { q: "Кой е естественият спътник на Земята?", opts: ["Слънцето", "Луната", "Титан", "Европа"], ans: 1 },
+  { q: "Коя планета е известна като 'Червената планета'?", opts: ["Марс", "Юпитер", "Меркурий", "Нептун"], ans: 0 },
+  { q: "Коя е най-голямата планета в Слънчевата система?", opts: ["Уран", "Земя", "Сатурн", "Юпитер"], ans: 3 },
+  { q: "Коя планета има най-красивите пръстени?", opts: ["Нептун", "Сатурн", "Венера", "Марс"], ans: 1 },
+  { q: "Какво представлява Слънцето?", opts: ["Огромна планета", "Комета", "Звезда", "Астероид"], ans: 2 },
+  { q: "Как се нарича човек, който пътува в космоса?", opts: ["Астролог", "Космонавт", "Водолаз", "Авиомонтьор"], ans: 1 },
+  { q: "Коя е най-близката до Слънцето планета?", opts: ["Венера", "Земя", "Меркурий", "Уран"], ans: 2 },
+  { q: "Кой уред използват учените, за да наблюдават звезди?", opts: ["Микроскоп", "Телескоп", "Перископ", "Бинокъл"], ans: 1 },
+  { q: "Коя е най-отдалечената планета от Слънцето?", opts: ["Плутон", "Нептун", "Уран", "Юпитер"], ans: 1 },
+  { q: "Как се казва нашата галактика?", opts: ["Андромеда", "Сомбреро", "Млечен път", "Слънчева система"], ans: 2 },
+  { q: "Какво е 'падаща звезда'?", opts: ["Метеор, изгарящ в атмосферата", "Звезда, падаща на Земята", "Извънземен кораб", "Светеща птица"], ans: 0 },
+  { q: "Има ли въздух за дишане в открития космос?", opts: ["Да, навсякъде", "Да, само около Слънцето", "Не, там има вакуум", "Само през нощта"], ans: 2 },
+  { q: "Кое небесно тяло понякога има дълга светеща 'опашка'?", opts: ["Черна дупка", "Комета", "Спътник", "Планета"], ans: 1 },
+  { q: "Коя е най-горещата планета в Слънчевата система?", opts: ["Меркурий", "Венера", "Земя", "Марс"], ans: 1 },
+  { q: "Каква форма имат орбитите на планетите около Слънцето?", opts: ["Квадрат", "Триъгълник", "Елипса", "Права линия"], ans: 2 },
+  { q: "Какво е гравитация?", opts: ["Силата, която ни държи на Земята", "Вид космическа храна", "Името на звезда", "Уред за дишане в космоса"], ans: 0 },
+  { q: "Кой е първият човек, летял в космоса?", opts: ["Нийл Армстронг", "Алберт Айнщайн", "Юрий Гагарин", "Илон Мъск"], ans: 2 },
+];
+
+const letters = ["А", "Б", "В", "Г"];
+let current = 0, score = 0, answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  answered = false;
+  showScreen('quiz-screen');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('q-counter').textContent = `Въпрос ${current + 1} / 20`;
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('progress-bar').style.width = ((current / 20) * 100 + 5) + '%';
+  document.getElementById('question-text').textContent = q.q;
+  const fb = document.getElementById('feedback-msg');
+  fb.textContent = '';
+  fb.className = 'feedback-mega';
+  document.getElementById('btn-next').style.display = 'none';
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-mega';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.option-mega');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+
+  const fb = document.getElementById('feedback-msg');
+  if (idx === q.ans) {
+    btns[idx].classList.add('correct');
+    fb.textContent = '✅ Браво! Абсолютно правилно!';
+    fb.className = 'feedback-mega correct';
+    score++;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.textContent = `❌ Грешно! Правилният отговор е: ${q.opts[q.ans]}`;
+    fb.className = 'feedback-mega wrong';
+  }
+  document.getElementById('score-display').textContent = score;
+
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = current < 19 ? '🚀 СЛЕДВАЩ ВЪПРОС' : '🏆 ФИНАЛЕН РЕЗУЛТАТ';
+}
+
+function nextQuestion() {
+  current++;
+  if (current < 20) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  showScreen('result-screen');
+  document.getElementById('final-score').textContent = score;
+  const pct = (score / 20) * 100;
+  let emoji, title, msg;
+  if (pct >= 85) {
+    emoji = '🏆';
+    title = 'КОСМИЧЕСКА ЛЕГЕНДА! 🌌';
+    msg = 'Невероятно! Ти си гений на космическите знания. Вселената е твоя!';
+  } else if (pct >= 60) {
+    emoji = '🌟';
+    title = 'ЗВЕЗДЕН МАЙСТОР! ✨';
+    msg = 'Фантастично! Само още малко и ще завладееш целия космос!';
+  } else if (pct >= 40) {
+    emoji = '🚀';
+    title = 'КОСМИЧЕСКИ ПИОНЕР!';
+    msg = 'Добро начало! Продължи да учиш и скоро ще стигнеш до звездите!';
+  } else {
+    emoji = '🌙';
+    title = 'ОПИТАЙ ОЩЕ ВЕДНЪЖ!';
+    msg = 'Не се отказвай! Космосът е пълен с тайни – те чакат да ги откриеш.';
+  }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+</script>
+</body>
+</html>
